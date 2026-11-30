@@ -1,0 +1,3 @@
+# Lubab selles kaustas .py-failide käivitamise CGI-skriptidena.
+Options +ExecCGI
+AddHandler cgi-script .py
