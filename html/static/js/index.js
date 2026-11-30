@@ -11,7 +11,6 @@ let done = false;
 
 const container = document.getElementById("feed-container");
 const template = document.getElementById("news-template");
-const scrollBox = document.getElementById("feed-scroll");
 const sentinel = document.getElementById("feed-sentinel");
 
 // Kirjutab valitud elemendi teksti.
@@ -22,9 +21,8 @@ function setText(root, selector, value) {
 
 // Kontrollib, kas voo lõpp on ekraanil näha.
 function sentinelIsVisible() {
-  const root = scrollBox.getBoundingClientRect();
   const mark = sentinel.getBoundingClientRect();
-  return mark.top <= root.bottom + 200;
+  return mark.top <= window.innerHeight + 200;
 }
 
 // Laeb serverist järgmise hulga artikleid ja lisab need voogu.
@@ -88,7 +86,7 @@ const observer = new IntersectionObserver(
   (entries) => {
     if (entries.some((entry) => entry.isIntersecting)) loadUntilFilled();
   },
-  { root: scrollBox, rootMargin: "200px" }
+  { rootMargin: "200px" }
 );
 
 observer.observe(sentinel);
