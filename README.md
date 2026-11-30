@@ -1,37 +1,36 @@
-# Fintrack – rahandusuudiste veebileht
+# Fintrack – rahandusuudised ühes kohas
 
-Tiim: Kaur Ilison, Timur Trofimov
+Tiim: Kaur Ilison ja Timur Trofimov
 
-## Mida leht tutvustab?
+## Millest leht räägib?
 
-Fintrack on rahandus- ja majandusuudiste koondleht. Uudised kogutakse RSS-voogudest
-(CNBC, Financial Times, Forbes, BBC jt) ning kuvatakse ühes lõputus voos. Kasutaja saab
-valida huvipakkuvad kategooriad (poliitika, äri, tehnoloogia jne) ja lisada ka enda
-kategooriaid – kohalik tehisintellekti mudel (Julia-1) valib iga pealkirja jaoks sobivaima
-kategooria ning leht näitab ainult sobivaid uudiseid. Eesmärk on aidata kasutajal leida
-talle vajalik info kiiresti.
+Rahandusuudiseid on igal pool ja neid on palju, nii et huvitava leidmine võtab aega.
+Fintrack korjab uudised kokku ühele lehele: need tulevad RSS-voogudest (CNBC, Financial Times,
+Forbes, BBC jt) ja neid saab lõputult edasi kerida.
+
+Kasutaja valib, mis teemad teda huvitavad, näiteks poliitika, äri või tehnoloogia. Soovi korral
+võib ta panna ka oma kategooria. Iga pealkirja jaoks otsib sobiva kategooria välja väike
+tehisintellekti mudel (Julia-1), mis jookseb meie enda serveris, ja leht näitab ainult neid
+uudiseid, mis valikuga klapivad. Mõte on, et vajalik info oleks kiiresti käepärast.
 
 ## Lehed
 
-- `index.html` – esileht: lõputu uudistevoog
-- `categories.html` – kategooriate valik ja otsing
-- `selgitus.html` – selgitus, kuidas leht töötab
+- `index.html` – esileht, kus uudised tulevad lõputu kerimisega
+- `categories.html` – kategooriate valimine ja otsing
+- `selgitus.html` – lühike selgitus, kuidas leht töötab
 
-## Tehnoloogiad
+## Kuidas see tehtud on?
 
-HTML, CSS ja JavaScript (ilma raamistiketa). Veebileht on staatiline ja küsib uudised ning
-kategooriate otsingu eraldi taustaserverilt (`js/config.js` failis `API_BASE`).
+Leht on tehtud puhta HTML-i, CSS-i ja JavaScriptiga, raamistikke me ei kasutanud. Veebileht ise
+on staatiline: uudised ja kategooriate otsingu küsib ta eraldi taustaserverilt, mille aadress
+on failis `js/config.js` (`API_BASE`).
 
-Taustaserver (Python, FastAPI, SQLite, RSS-parser ja kategoriseerimismudel Julia-1) asub eraldi
-repositooriumis: https://github.com/kaurson/fintrack-backend
+Taustaserver (Python, FastAPI, SQLite, RSS-parser ja Julia-1) on omaette repositooriumis:
+https://github.com/kaurson/fintrack-backend
 
-## Käivitamine
 
-Veebileht: ava `html/static/index.html` serveri kaudu, nt `cd html/static && python3 -m http.server 8080`.
-Taustaserveri paigaldus ja käivitamine on kirjeldatud backend-repositooriumi README-s.
+## Kes mida tegi?
 
-## Tööjaotus
-
-- **Kaur Ilison** – serveripool (RSS-parser, andmebaas, API, mudeli kasutus), esileht,
-  kategooriate leht, üldine stiil
-- **Timur Trofimov** – selgituse leht, kategooriate lehe veakäsitlus
+- **Kaur Ilison** – taustaserver (RSS-parser, andmebaas, API ja mudeli kasutus), esileht,
+  kategooriate leht ja lehe üldine stiil
+- **Timur Trofimov** – selgituse leht ning kategooriate lehe veakäsitlus
