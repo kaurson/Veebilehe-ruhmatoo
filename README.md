@@ -28,7 +28,7 @@ kategoriseerimismudel).
 pip install -r requirements.txt
 cd backend
 python rss_feed_parser.py   # kogub uudised andmebaasi
-python main.py              # käivitab serveri: http://localhost:8000
+python server.py            # käivitab serveri (ainult standardteek): http://localhost:8000
 ```
 
 Mudeli kaust `backend/Julia-1` ei ole repositooriumis (liiga suur) ja tuleb eraldi lisada.

@@ -34,7 +34,7 @@ async function loadFeedItems() {
   loading = true;
 
   try {
-    const response = await fetch(`cgi-bin/articles.py?limit=${LIMIT}&offset=${offset}`);
+    const response = await fetch(`${API_BASE}/articles/${LIMIT}/${offset}`);
     const articles = await response.json();
     if (window.feedPaused) return;
     if (!response.ok) throw new Error(`Request failed: ${response.status}`);

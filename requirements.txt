@@ -2,7 +2,4 @@ feedparser
 newspaper4k
 beautifulsoup4
 curl_cffi
-fastapi
-uvicorn
-aiosqlite
 huggingface_hub
