@@ -19,19 +19,16 @@ talle vajalik info kiiresti.
 
 ## Tehnoloogiad
 
-HTML, CSS ja JavaScript (ilma raamistiketa); Python serveripool (SQLite, RSS-parser,
-kategoriseerimismudel).
+HTML, CSS ja JavaScript (ilma raamistiketa). Veebileht on staatiline ja küsib uudised ning
+kategooriate otsingu eraldi taustaserverilt (`js/config.js` failis `API_BASE`).
+
+Taustaserver (Python, FastAPI, SQLite, RSS-parser ja kategoriseerimismudel Julia-1) asub eraldi
+repositooriumis: https://github.com/kaurson/fintrack-backend
 
 ## Käivitamine
 
-```
-pip install -r requirements.txt
-cd backend
-python rss_feed_parser.py   # kogub uudised andmebaasi
-python server.py            # käivitab serveri (ainult standardteek): http://localhost:8000
-```
-
-Mudeli kaust `backend/Julia-1` ei ole repositooriumis (liiga suur) ja tuleb eraldi lisada.
+Veebileht: ava `html/static/index.html` serveri kaudu, nt `cd html/static && python3 -m http.server 8080`.
+Taustaserveri paigaldus ja käivitamine on kirjeldatud backend-repositooriumi README-s.
 
 ## Tööjaotus
 
