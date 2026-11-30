@@ -1,4 +1,5 @@
-
+// Esilehe skript: laeb uudiseid lõputu kerimise voona.
+// Autor: Kaur Ilison. Kasutatud API: IntersectionObserver (MDN).
 // Mitu artiklit ühe päringuga serverist küsitakse.
 const LIMIT = 5;
 // Mitmes artikkel on järgmisena laadida.
@@ -33,7 +34,7 @@ async function loadFeedItems() {
   loading = true;
 
   try {
-    const response = await fetch(`/articles/${LIMIT}/${offset}`);
+    const response = await fetch(`articles/${LIMIT}/${offset}`);
     const articles = await response.json();
     if (window.feedPaused) return;
     if (!response.ok) throw new Error(`Request failed: ${response.status}`);

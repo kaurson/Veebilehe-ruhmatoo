@@ -1,6 +1,7 @@
 from fastapi import FastAPI, HTTPException
 from fastapi.staticfiles import StaticFiles
 import os
+import uvicorn
 import sqlite3
 from queery_db import get_article_by_id, get_articles as fetch_articles, get_recent_articles
 from pathlib import Path

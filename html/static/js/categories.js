@@ -1,4 +1,5 @@
 // Kategooriate lehe skript: loeb valitud kategooriad ja laeb sobivad artiklid.
+// Autorid: Kaur Ilison (põhiloogika), Timur Trofimov (veakäsitlus ja kategooriate arvu kontroll).
 (() => {
     // Lehe elemendid, millega skript töötab.
     const grid = document.getElementById("category-grid");
@@ -52,7 +53,7 @@ async function loadMatchingArticles() {
       categories: selected.join(","),
       limit: "5",
     });
-    const response = await fetch(`/categorised-feed?${params}`);
+    const response = await fetch(`categorised-feed?${params}`);
     if (!response.ok) throw new Error(`Request failed: ${response.status}`);
     showArticles(await response.json());
   }
@@ -85,7 +86,7 @@ loadArticlesButton.addEventListener("click", async () => {
 
   container.innerHTML = '<span class="loader"></span>';
   try {
-    const response = await fetch(`/categorised-feed?${params}`);
+    const response = await fetch(`categorised-feed?${params}`);
     if (!response.ok) throw new Error(`Request failed: ${response.status}`);
     showArticles(await response.json());
   } catch (error) {
