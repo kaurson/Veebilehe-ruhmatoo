@@ -1,11 +1,9 @@
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
 import os
-import uvicorn
 import sqlite3
-from queery_db import get_article_by_id, get_articles as fetch_articles, get_recent_articles
+from queery_db import get_article_by_id, get_articles as fetch_articles
 from pathlib import Path
-from starlette.concurrency import run_in_threadpool
 from inference import classify
 
 
@@ -32,22 +30,26 @@ async def get_articles(limit: int = 5, offset: int = 0):
 async def classify_article(title: str, summary: str):
     return classify(title, summary)
 
-
-SCAN_LIMIT = 50 # mitu viimast artiklit kategoriseerimiseks läbi vaadatakse
-
-@app.get("/categorised-feed") # Tagastab artiklid, mis sobivad valitud kategooriatega
+@app.get("/categorised-feed")
 async def categorised_feed(categories: str, limit: int = 5):
-    names = [c.strip() for c in categories.split(",") if c.strip()]
-    if len(names) < 2:
+    selected = [c.strip() for c in categories.split(",") if c.strip()]
+    if len(selected) < 2:
         raise HTTPException(status_code=400, detail="Lisa vähemalt 2 kategooriat")
+
+    articles = await fetch_articles(40, 0)
     matches = []
-    for article in await get_recent_articles(SCAN_LIMIT):
-        result = await run_in_threadpool(classify, article["title"], None, names)
-        if result["choice"] in names:
-            matches.append(article)
-            if len(matches) >= limit:
-                break
-    return matches
+    for article in articles:
+        result = classify(title=article["title"], categories=",".join(selected))
+        if result["choice"] in selected:
+            matches.append({
+                **article,
+                "category": result["choice"],
+                "confidence": result["confidence"],
+            })
+
+    matches.sort(key=lambda article: article["confidence"] or 0, reverse=True)
+    return matches[:limit]
+
 
 
 # Loome static kataloogi, kui see ei ole olemas
