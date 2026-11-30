@@ -1,41 +1,39 @@
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f4f5f9;
-  color: #222;
-}
-
-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 16px 32px;
-  background: black;
-}
-
-header a {
-  color: white;
-  text-decoration: none;
-  margin-left: 20px;
-}
-
-.logo {
-  font-size: 24px;
-  font-weight: bold;
-  margin-left: 0;
-}
-
 main {
-  max-width: 800px;
-  margin: 40px auto;
-  padding: 0 16px;
+  overflow-y: auto;
 }
 
-section {
+.selgitus {
+  width: min(720px, 90vw);
+  margin: 16px auto 32px;
+  padding: 28px 32px 36px;
   background: white;
-  padding: 24px;
-  border-radius: 12px;
-  margin-bottom: 24px;
+  color: black;
+  border-radius: 10px;
+}
+
+.selgitus h1 {
+  margin: 0 0 16px;
+  font-size: 28px;
+  line-height: 1.2;
+}
+
+.selgitus h2 {
+  margin: 0 0 10px;
+  font-size: 18px;
+}
+
+.selgitus h3 {
+  margin: 22px 0 8px;
+  font-size: 16px;
+}
+
+.selgitus p {
+  margin: 0;
+}
+
+.selgitus p + p,
+.selgitus .skeem + h3 {
+  margin-top: 12px;
 }
 
 .skeem {
@@ -44,19 +42,5 @@ section {
   padding: 16px;
   border-radius: 8px;
   overflow-x: auto;
-}
-
-section p + p,
-section p + ul,
-section ul + p {
-  margin-top: 12px;
-}
-
-section ul {
-  margin-bottom: 0;
-  padding-left: 20px;
-}
-
-section li + li {
-  margin-top: 8px;
+  margin: 16px 0 0;
 }

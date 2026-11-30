@@ -4,7 +4,7 @@ body {
 }
 
 body {
-    background-image: url("/data/ilus_kassipilt.jpeg");
+    background-image: url("../data/ilus_kassipilt.jpeg");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -50,6 +50,11 @@ main {
     text-align: center;
     padding: 10px;
     border-radius: 10px;
+}
+
+.header h1 a {
+    color: white;
+    text-decoration: none;
 }
 
 .header nav ul {
