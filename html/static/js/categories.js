@@ -53,7 +53,7 @@ async function loadMatchingArticles() {
       categories: selected.join(","),
       limit: "5",
     });
-    const response = await fetch(`categorised-feed?${params}`);
+    const response = await fetch(`cgi-bin/categorised.py?${params}`);
     if (!response.ok) throw new Error(`Request failed: ${response.status}`);
     showArticles(await response.json());
   }
@@ -86,7 +86,7 @@ loadArticlesButton.addEventListener("click", async () => {
 
   container.innerHTML = '<span class="loader"></span>';
   try {
-    const response = await fetch(`categorised-feed?${params}`);
+    const response = await fetch(`cgi-bin/categorised.py?${params}`);
     if (!response.ok) throw new Error(`Request failed: ${response.status}`);
     showArticles(await response.json());
   } catch (error) {
