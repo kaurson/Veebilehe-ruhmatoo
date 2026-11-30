@@ -45,3 +45,18 @@ section {
   border-radius: 8px;
   overflow-x: auto;
 }
+
+section p + p,
+section p + ul,
+section ul + p {
+  margin-top: 12px;
+}
+
+section ul {
+  margin-bottom: 0;
+  padding-left: 20px;
+}
+
+section li + li {
+  margin-top: 8px;
+}

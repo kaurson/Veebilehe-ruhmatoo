@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- Kategooriate leht: kasutaja valib teemad ja otsib nende järgi artikleid. -->
 <html lang="en">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,6 +10,7 @@
 <head>
 </head>
 <body>
+    <!-- Päis logo ja lehtede vahelise menüüga. -->
     <header>
         <div class="header">
             <div class="header-title">
@@ -24,6 +26,7 @@
         </div>
     </header>
 
+    <!-- Valitavad kategooriad. Iga märkeruudu value saadetakse serverile. -->
     <div class="category-grid" id="category-grid">
         <label class="category-chip">
           <input type="checkbox" name="category" value="politics">
@@ -54,16 +57,19 @@
           World
         </label>
     </div>
+    <!-- Lisakategooriad komadega eraldatult ja soovitud artiklite arv. -->
     <input type="text" id="categories-input-field" placeholder="Kategooriad">
     <input type="number" id="limit-input-field" placeholder="Artiklite number">
     <button type="button" id="load-articles-button">Otsi artikleid</button>
 
+    <!-- Siia kuvatakse otsingu tulemused. -->
     <div class="feed" id="feed-scroll">
         <div id="feed-container">
             <span class="loader"></span>
         </div>
         <div id="feed-sentinel"></div>
     </div>
+    <!-- Peidetud mall, millest iga uudise kaart kloonitakse. -->
     <template id="news-template">
         <div class = "line_space"></div>
         <article class="news-card">
@@ -79,6 +85,7 @@
     
         </template>
       </main>
+      <!-- index.js täidab voo, categories.js teeb kategooriate otsingu. -->
       <script src="js/index.js?v=2"></script>
       <script src="js/categories.js"></script>
 </body>

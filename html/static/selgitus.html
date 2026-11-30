@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- Selgitusleht: kirjeldab, kuidas Fintrack uudiseid kogub ja kuvab. -->
 <html lang="et">
 <head>
   <meta charset="UTF-8">
@@ -7,6 +8,7 @@
   <link rel="stylesheet" href="css/selgitus.css">
 </head>
 <body>
+  <!-- Päis tagasilingiga esilehele ja menüüga. -->
   <header>
     <a href="index.html" class="logo">Fintrack</a>
     <nav>
@@ -18,6 +20,7 @@
   <main>
     <h1>Kuidas Fintrack tootab</h1>
 
+    <!-- Üldine kirjeldus ja andmevoo skeem allikatest brauserini. -->
     <section id="uldpilt">
       <h2>Uldpilt</h2>
       <p>Fintrack on Finance News-Gathering veebileht, mille eesmark on leida kasutajale vajalik informatsioon. Leht kohandub vastavalt sellele, milliseid valikuid kasutaja teeb. Tanu sellele saab kasutaja teha kvaliteetsemaid investeeringuid ja asjakohasemaid treide. </p>
@@ -38,8 +41,60 @@
       </pre>
     </section>
 
-    <!-- Jargmised osad: Uudiste kogumine, Andmebaas, Server,
-         Esileht ja loputu voog, Tehisintellekt, Kasutatud tehnoloogiad -->
+    <!-- Kuidas RSS-vood artikliteks saavad. -->
+    <section id="uudiste-kogumine">
+      <h2>Uudiste kogumine</h2>
+      <p>Uudised tulevad rahanduse ja majanduse RSS-voogudest. Allikate hulgas on CNBC, Financial Times, Bloomberg, Forbes, MarketWatch, NPR, CoinDesk, Deutsche Welle, Euronews, BBC, The Guardian ja Fortune.</p>
+      <p>Skript rss_feed_parser.py loeb igast voost piiratud arvu uusimaid kirjeid. Kui sama link on andmebaasis juba olemas, jäetakse artikkel vahele. Seejärel proovitakse lehelt alla laadida täistekst. Mõned väljaanded, näiteks Financial Times, Forbes, Bloomberg ja The Guardian, blokeerivad tavalise päringu, seepärast küsitakse need brauserit jäljendava kliendiga. Kui leht on maksumüüri või robotikontrolli taga, salvestatakse voo kokkuvõte. Päringute vahel on ühesekundiline paus, et allikaid mitte üle koormata.</p>
+    </section>
+
+    <!-- Kus artiklid pärast kogumist seisavad. -->
+    <section id="andmebaas">
+      <h2>Andmebaas</h2>
+      <p>Kõik artiklid on SQLite-failis rss_database.db, tabelis articles. Igal real on id, pealkiri, unikaalne link, avaldamise aeg, kokkuvõte, täistekst, allikas ja autor.</p>
+      <p>Uuemad read saavad suurema id ja esileht näitab neid esimesena. Lugemise teeb queery_db.py: esileht küsib artikleid lehekülje kaupa, kategooriate otsing vaatab läbi viimased 50 artiklit. database.py on abivahend, millega saab tabeli sisu terminalis üle vaadata.</p>
+    </section>
+
+    <!-- FastAPI aadressid, mida brauser küsib. -->
+    <section id="server">
+      <h2>Server</h2>
+      <p>Veebiserver on FastAPI rakendus main.py, mida käivitab Uvicorn. See väljastab nii lehed kaustast html/static kui ka JSON-andmed brauserile. Staatilised failid saadetakse ilma vahemäluta, et muudatused kohe näha oleksid.</p>
+      <ul>
+        <li>/articles/{limit}/{offset} tagastab järgmise hulga artikleid lõputu voo jaoks.</li>
+        <li>/articles/{id} tagastab ühe artikli id järgi.</li>
+        <li>/classify kategoriseerib ühe pealkirja.</li>
+        <li>/categorised-feed tagastab artiklid, mille kategooria kuulub kasutaja valikusse.</li>
+      </ul>
+      <p>Kategooriate otsing nõuab vähemalt kahte kategooriat. Server vaatab läbi viimased 50 artiklit, laseb mudelil iga pealkirja klassifitseerida ja tagastab need, mille parim kategooria on valikus. Tulemuste arv on piiratud kasutaja sisestatud limiidiga. Kui limiiti ei anta, tagastatakse viis artiklit.</p>
+    </section>
+
+    <!-- Kuidas esileht ja kategooriate leht artikleid näitavad. -->
+    <section id="esileht">
+      <h2>Esileht ja lõputu voog</h2>
+      <p>Esileht näitab uudiseid keritavas voos. index.js küsib korraga viis artiklit. Voo lõpus on nähtamatu märgis. Kui see kerimisel ekraanile jõuab, laetakse järgmine viisik. Laadimine lõpeb, kui server enam artikleid ei tagasta.</p>
+      <p>Iga uudis koostatakse peidetud HTML-mallist: kuupäev, autor, allikas ja pealkiri. Pealkiri on link, mis avab algallika uues sakis.</p>
+      <p>Kategooriate lehel saab teemad märkida nuppudega või kirjutada need komadega tekstivälja. Nupp „Otsi artikleid” peatab lõputu voo ja küsib serverilt ainult sobivad artiklid. Kui kategooriaid on alla kahe, palub leht rohkem valida.</p>
+    </section>
+
+    <!-- Julia-1 mudel, mis pealkirjale kategooria valib. -->
+    <section id="tehisintellekt">
+      <h2>Tehisintellekt</h2>
+      <p>Kategoriseerimist teeb kohalik mudel Julia-1 failis inference.py. Mudel töötab protsessoril ja valib pealkirjale ühe sobivaima kategooria. Kui ükski ei sobi, vastab ta „other”.</p>
+      <p>Valmis teemad on poliitika, äri, tehnoloogia, sport, meelelahutus, tervis ja maailm. Samas failis on ka meeleolu komplekt (positiivne, negatiivne, neutraalne) ja usaldusväärsuse komplekt (uudis, arvamus, klikipüünis). Kategooriate leht kasutab teemakomplekti ja laseb kasutajal omi nimetusi juurde lisada. Pikad tekstid lõigatakse tokenite limiidini, et mudel päringu vastu võtaks.</p>
+    </section>
+
+    <!-- Projekti põhilised tööriistad. -->
+    <section id="tehnoloogiad">
+      <h2>Kasutatud tehnoloogiad</h2>
+      <ul>
+        <li>Python, FastAPI ja Uvicorn hoiavad serverit käigus.</li>
+        <li>SQLite ja aiosqlite hoiavad ning loevad artikleid.</li>
+        <li>feedparser loeb RSS-vooge.</li>
+        <li>newspaper4k, BeautifulSoup, requests ja curl_cffi laevad artikli teksti alla.</li>
+        <li>Hugging Face Transformers ja mudel Julia-1 kategoriseerivad pealkirjad.</li>
+        <li>HTML, CSS ja JavaScript joonistavad lehed ning laevad voogu brauseris juurde.</li>
+      </ul>
+    </section>
   </main>
 </body>
 </html>

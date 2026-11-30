@@ -1,24 +1,28 @@
+// Kategooriate lehe skript: loeb valitud kategooriad ja laeb sobivad artiklid.
 (() => {
+    // Lehe elemendid, millega skript töötab.
     const grid = document.getElementById("category-grid");
     const container = document.getElementById("feed-container");
     const template = document.getElementById("news-template");
     const loadArticlesButton = document.getElementById("load-articles-button");
     const categoriesInputField = document.getElementById("categories-input-field");
     const limitInputField = document.getElementById("limit-input-field");
-  
-    // the rest of the file stays inside here
-  
 
 
+
+
+// Tagastab märgitud kategooriate väärtused.
 function selectedCategories() {
   return [...grid.querySelectorAll("input:checked")].map((input) => input.value);
 }
 
+// Kirjutab valitud elemendi teksti. Tühi väärtus jätab välja tühjaks.
 function setText(root, selector, value) {
   const node = root.querySelector(selector);
   if (node) node.textContent = value || "";
 }
 
+// Tühjendab voo ja kuvab leitud artiklid malli järgi.
 function showArticles(articles) {
   container.innerHTML = "";
   if (articles.length === 0) {
@@ -27,6 +31,7 @@ function showArticles(articles) {
   }
 
   for (const article of articles) {
+    // Kopeerib uudise malli ja täidab selle artikli andmetega.
     const clone = template.content.cloneNode(true);
     setText(clone, ".news-date", article.published);
     setText(clone, ".news-source", article.source);
@@ -37,11 +42,12 @@ function showArticles(articles) {
   }
 }
 
+// Laeb serverist artiklid, mis vastavad valitud kategooriatele.
 async function loadMatchingArticles() {
     const selected = selectedCategories();
+    // Vähemalt kaks kategooriat on otsinguks vajalik.
     if (selected.length < 2) return;
-  
-    //container.innerHTML = "<p>Laen artikleid...</p>";
+
     const params = new URLSearchParams({
       categories: selected.join(","),
       limit: "5",
@@ -52,9 +58,11 @@ async function loadMatchingArticles() {
   }
 
 
+// Nupp peatab lõputu voo ja otsib artikleid valitud ning käsitsi sisestatud kategooriate järgi.
 loadArticlesButton.addEventListener("click", async () => {
   window.feedPaused = true;
   const selected = selectedCategories();
+  // Komaga eraldatud tekstiväli lisab kategooriaid märkeruutudele juurde.
   if (categoriesInputField.value.trim()) {
     const typed = categoriesInputField.value
       .split(",")
@@ -68,6 +76,7 @@ loadArticlesButton.addEventListener("click", async () => {
     return;
   }
 
+  // Kui limiiti ei sisestata, küsitakse vaikimisi viis artiklit.
   const limit = limitInputField.value || "5";
   const params = new URLSearchParams({
     categories: selected.join(","),
@@ -84,3 +93,5 @@ loadArticlesButton.addEventListener("click", async () => {
     console.error(error);
   }
 });
+
+})();

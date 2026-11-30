@@ -8,7 +8,7 @@
     overflow: hidden;
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
     z-index: 9999;
-    pointer-events: none; /* Allows user to click news content behind it if needed */
+    pointer-events: none; 
   }
   
   .subway-pip iframe {
@@ -17,7 +17,7 @@
     border: none;
   }
   
-  /* Adjust layout on small mobile screens */
+ 
   @media (max-width: 600px) {
     .subway-pip {
       width: 160px;
